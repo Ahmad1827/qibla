@@ -51,7 +51,7 @@ class _QuranIndexScreenState extends State<QuranIndexScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Scaffold(
+    return PageBackground(child: Scaffold(
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 18),
@@ -114,7 +114,7 @@ class _QuranIndexScreenState extends State<QuranIndexScreen> {
           );
         },
       ),
-    );
+    ));
   }
 
   Widget _surahRow(SurahHeader surah) {

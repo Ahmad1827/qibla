@@ -164,7 +164,7 @@ class _RoundScreenState extends State<RoundScreen> implements RoundControl {
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: Scaffold(
+      child: PageBackground(child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
             icon: Icon(Icons.close_rounded, color: context.palette.muted),
@@ -200,7 +200,7 @@ class _RoundScreenState extends State<RoundScreen> implements RoundControl {
           ],
         ),
         body: SafeArea(child: _done ? _results() : _question()),
-      ),
+      )),
     );
   }
 

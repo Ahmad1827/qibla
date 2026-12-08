@@ -32,7 +32,7 @@ class _SurahDetailScreenState extends State<SurahDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Scaffold(
+    return PageBackground(child: Scaffold(
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 18),
@@ -132,6 +132,6 @@ class _SurahDetailScreenState extends State<SurahDetailScreen> {
           );
         },
       ),
-    );
+    ));
   }
 }

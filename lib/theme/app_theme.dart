@@ -41,7 +41,7 @@ class Palette extends ThemeExtension<Palette> {
   });
 
   static const light = Palette(
-    background: Color(0xFFF6F1E7),
+    background: Color(0xFFF4EEE2),
     card: Color(0xFFFFFCF5),
     sunk: Color(0xFFF1EADB),
     border: Color(0xFFE6DBC6),
@@ -94,7 +94,8 @@ ThemeData appTheme(Brightness brightness) {
   final p = brightness == Brightness.light ? Palette.light : Palette.dark;
   final base = ThemeData(brightness: brightness, useMaterial3: true);
   return base.copyWith(
-    scaffoldBackgroundColor: p.background,
+    // Pages sit on [PageBackground], so scaffolds and app bars stay clear.
+    scaffoldBackgroundColor: Colors.transparent,
     colorScheme: ColorScheme.fromSeed(seedColor: p.green, brightness: brightness).copyWith(
       primary: p.green,
       onPrimary: p.onGreen,
@@ -106,7 +107,7 @@ ThemeData appTheme(Brightness brightness) {
     ),
     textTheme: GoogleFonts.plusJakartaSansTextTheme(base.textTheme).apply(bodyColor: p.ink, displayColor: p.ink),
     appBarTheme: AppBarTheme(
-      backgroundColor: p.background,
+      backgroundColor: Colors.transparent,
       foregroundColor: p.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
@@ -120,6 +121,56 @@ ThemeData appTheme(Brightness brightness) {
     highlightColor: p.gold.withValues(alpha: 0.06),
     extensions: [p],
   );
+}
+
+/// The page every screen sits on: a soft wash from a warm glow at the top
+/// into deeper paper below, with a faint star lattice over it.
+class PageBackground extends StatelessWidget {
+  final Widget child;
+  const PageBackground({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final p = context.palette;
+    final colors = dark
+        ? const [Color(0xFF16201C), Color(0xFF111614), Color(0xFF0B0F0D)]
+        : const [Color(0xFFFAF6EE), Color(0xFFF2EBDD), Color(0xFFE9DFCB)];
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: colors,
+          stops: const [0, 0.55, 1],
+        ),
+      ),
+      child: Stack(
+        children: [
+          // A gold glow behind the title, like light on the page.
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(0, -1.15),
+                  radius: 0.9,
+                  colors: [p.gold.withValues(alpha: dark ? 0.10 : 0.13), p.gold.withValues(alpha: 0)],
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: PatternPainter(p.gold.withValues(alpha: dark ? 0.05 : 0.07), cell: 56),
+              ),
+            ),
+          ),
+          child,
+        ],
+      ),
+    );
+  }
 }
 
 /// Titles: Amiri, a book face, for Latin and Arabic alike.

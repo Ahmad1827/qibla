@@ -101,7 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final p = context.palette;
     final isArabic = widget.language == AppLanguage.arabic;
 
-    return Scaffold(
+    return PageBackground(child: Scaffold(
       appBar: AppBar(
         title: Text(
           AppStrings.get('app_title', widget.language),
@@ -157,7 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       body: _buildBody(),
-    );
+    ));
   }
 
   Widget _divider(Palette p) => Container(width: 1, height: 24, color: p.border);

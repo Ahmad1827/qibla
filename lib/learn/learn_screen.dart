@@ -38,7 +38,7 @@ class _LearnScreenState extends State<LearnScreen> {
     final store = _store;
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: Scaffold(
+      child: PageBackground(child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
           leading: IconButton(
@@ -50,7 +50,7 @@ class _LearnScreenState extends State<LearnScreen> {
         body: store == null
             ? Center(child: CircularProgressIndicator(strokeWidth: 2, color: context.palette.gold))
             : _body(store),
-      ),
+      )),
     );
   }
 
@@ -287,7 +287,7 @@ class LettersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: Scaffold(
+      child: PageBackground(child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
           leading: IconButton(
@@ -333,7 +333,7 @@ class LettersScreen extends StatelessWidget {
               ),
           ],
         ),
-      ),
+      )),
     );
   }
 }
