@@ -29,6 +29,11 @@ class AppStrings {
       'now': 'الآن',
       'search_surah': 'ابحث عن سورة...',
       'ayahs': 'آيات',
+      'calendar': 'التقويم',
+      'today': 'اليوم',
+      'upcoming': 'المناسبات القادمة',
+      'hijri_adjust': 'تعديل التاريخ الهجري',
+      'hijri_adjust_hint': 'إذا اختلفت رؤية الهلال في بلدك',
       'bismillah': 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     },
     AppLanguage.english: {
@@ -58,6 +63,11 @@ class AppStrings {
       'now': 'Now',
       'search_surah': 'Search surah...',
       'ayahs': 'ayahs',
+      'calendar': 'Calendar',
+      'today': 'Today',
+      'upcoming': 'Coming up',
+      'hijri_adjust': 'Adjust Hijri date',
+      'hijri_adjust_hint': 'If the moon is sighted differently where you live',
       'bismillah': 'In the name of Allah, Most Gracious, Most Merciful',
     },
   };

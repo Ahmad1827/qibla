@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'calendar/hijri.dart';
 import 'l10n/app_strings.dart';
 import 'learn/learn_screen.dart';
 import 'models/prayer_data.dart';
+import 'screens/calendar_screen.dart';
 import 'screens/quran_index_screen.dart';
 import 'services/location_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/prayer_list.dart';
 import 'widgets/qibla_compass.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hijri.loadOffset();
   runApp(const QiblaApp());
 }
 
@@ -136,6 +140,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 _divider(p),
                 _NavItem(
+                  icon: Icons.calendar_month_rounded,
+                  label: AppStrings.get('calendar', widget.language),
+                  color: p.flame,
+                  onTap: _openCalendar,
+                ),
+                _divider(p),
+                _NavItem(
                   icon: Icons.school_rounded,
                   label: AppStrings.get('learn', widget.language),
                   color: p.gold,
@@ -158,6 +169,14 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: _buildBody(),
     ));
+  }
+
+  Future<void> _openCalendar() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => CalendarScreen(language: widget.language)),
+    );
+    if (mounted) setState(() {}); // the Hijri offset may have changed
   }
 
   Widget _divider(Palette p) => Container(width: 1, height: 24, color: p.border);
@@ -202,6 +221,8 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       padding: const EdgeInsets.only(top: 4.0, bottom: 20.0),
       children: [
+        _HijriDateLine(language: widget.language, onTap: _openCalendar),
+        const SizedBox(height: 12),
         _NextPrayerCard(schedule: _schedule!, language: widget.language),
         const SizedBox(height: 16),
         QiblaCompass(
@@ -243,6 +264,48 @@ class _NavItem extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// Today's Hijri date, with any occasion, opening the calendar.
+class _HijriDateLine extends StatelessWidget {
+  final AppLanguage language;
+  final VoidCallback onTap;
+  const _HijriDateLine({required this.language, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final today = Hijri.today();
+    final event = Hijri.eventOn(today.month, today.day);
+    return Center(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Column(
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CustomPaint(size: const Size.square(10), painter: StarPainter(p.gold)),
+                  const SizedBox(width: 8),
+                  Text(Hijri.format(today, language), style: displayStyle(18, color: p.gold, height: 1.3)),
+                  const SizedBox(width: 8),
+                  CustomPaint(size: const Size.square(10), painter: StarPainter(p.gold)),
+                ],
+              ),
+              if (event != null)
+                Text(
+                  event.name(language),
+                  style: GoogleFonts.plusJakartaSans(color: p.green, fontSize: 12.5, fontWeight: FontWeight.w700),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// The prayer coming up, its time and how long until it, on a green panel.
